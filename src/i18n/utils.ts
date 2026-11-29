@@ -22,6 +22,10 @@ export const ROUTE_PAIRS: RoutePair[] = [
     pt: '/blog/preco-canalizador-tavira/',
     en: '/en/blog/plumber-prices-tavira/',
   },
+  {
+    pt: '/blog/agua-dura-calcario-algarve/',
+    en: '/en/blog/hard-water-limescale-algarve/',
+  },
 ];
 
 /**

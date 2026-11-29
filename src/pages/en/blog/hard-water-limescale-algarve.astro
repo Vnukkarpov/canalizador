@@ -1,0 +1,269 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+
+const title = 'Hard Water & Limescale in the Algarve: How to Protect Your Plumbing | Karpov';
+const description =
+  'Why tap and borehole water in Tavira and the Algarve is so hard, how limescale damages water heaters and taps, and the best ways to protect your home.';
+const published = '2026-11-29';
+
+const faq = [
+  {
+    q: 'Is tap water in Tavira and the Algarve considered hard?',
+    a: 'Yes. Across most of the Algarve—especially areas supplied by limestone aquifers or private boreholes (including Tavira, Cabanas, Santa Luzia, São Brás de Alportel, and Olhão)—the water is hard to very hard, leading to rapid limescale build-up whenever water is heated or evaporates.',
+  },
+  {
+    q: 'What is the difference between a simple anti-limescale filter and a salt water softener?',
+    a: 'A polyphosphate filter (or anti-limescale cartridge) protects a single appliance such as a water heater or washing machine by preventing minerals from crystallising on the heating element. A salt-based water softener uses ion-exchange resin to treat the entire incoming supply, removing calcium and magnesium throughout the whole house.',
+  },
+  {
+    q: 'Do magnetic or electronic limescale inhibitors actually work?',
+    a: 'In very hard water like the Algarve’s, magnetic devices produce limited and inconsistent results because they do not remove minerals from the water. For reliable protection of water heaters and taps, we recommend polyphosphate dosing filters or salt-based softeners.',
+  },
+  {
+    q: 'How often should a water heater be descaled in the Algarve?',
+    a: 'In the Algarve, we recommend opening the tank, clearing accumulated limescale from the bottom, and checking the magnesium anode every 1 to 2 years. Homes running on untreated borehole water should have it checked annually.',
+  },
+  {
+    q: 'How much does it cost to install an anti-limescale filter in Tavira?',
+    a: 'Fitting an anti-limescale filter before a water heater or on the main cold feed typically starts from €65 for labour (excluding VAT), depending on pipe access and the filter type.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Hard water and limescale in the Algarve: the hidden risk to your plumbing and appliances',
+    description,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: 'en',
+    author: { '@type': 'Organization', name: 'Karpov' },
+    publisher: { '@type': 'Organization', name: 'Karpov', url: 'https://karpov.pt' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://karpov.pt/en/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://karpov.pt/en/blog/' },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Hard water & limescale in the Algarve',
+        item: 'https://karpov.pt/en/blog/hard-water-limescale-algarve/',
+      },
+    ],
+  },
+];
+
+const solutions = [
+  [
+    'Polyphosphate filter',
+    'Point-of-use protection (water heater or washing machine)',
+    'Low (simple installation)',
+    'Replace crystals/cartridge every 6–12 months',
+  ],
+  [
+    'Sediment + carbon filter',
+    'Traps sand, rust & improves taste (does not remove hardness)',
+    'Low',
+    'Replace cartridge every 6 months',
+  ],
+  [
+    'Salt water softener (resin)',
+    'Whole-house protection (taps, showers, solar & pipes)',
+    'Medium to high',
+    'Top up salt & annual service',
+  ],
+];
+
+const wa =
+  'https://wa.me/351912224291?text=Hello%20Karpov,%20I%20would%20like%20advice%20on%20limescale%20protection%20in%20Tavira';
+---
+
+<Layout title={title} description={description} schema={schema as any}>
+  <Header />
+
+  <main class="flex-grow">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <nav class="text-sm text-slate-500 mb-6">
+        <a href="/en/" class="hover:text-blue-600">Home</a> /
+        <a href="/en/blog/" class="hover:text-blue-600">Blog</a>
+      </nav>
+
+      <p class="text-blue-600 font-bold text-xs uppercase tracking-widest">Water, limescale & maintenance</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
+        Hard water and limescale in the Algarve: the hidden risk to your plumbing and appliances
+      </h1>
+      <p class="text-sm text-slate-500 mt-3">
+        By Karpov · Published <time datetime={published}>29 November 2026</time>
+      </p>
+
+      <div class="mt-8 p-5 rounded-2xl bg-blue-50 border border-blue-100 text-slate-800 leading-relaxed">
+        <strong>Quick summary:</strong> water in Tavira and the Eastern Algarve is naturally high in calcium and
+        magnesium. When heated above 55 °C, it forms hard limescale crusts that cut water heater efficiency, clog
+        aerators and valves, and jam toilet cisterns. An <strong>anti-limescale filter</strong> protects your water
+        heater (installation from <strong>€65</strong> labour), while a <strong>salt-based softener</strong> protects
+        the entire home.
+      </div>
+
+      <div class="mt-10 space-y-5 text-slate-700 leading-relaxed text-[17px]">
+        <p>
+          If you own a home in Tavira, Cabanas, Santa Luzia, or a countryside villa with a borehole in the Algarve
+          hills, the signs are familiar: chalky white marks on shower glass, crooked shower spray patterns, and taps
+          that lose pressure within months. Beyond the cleaning headache, limescale quietly shortens the lifespan of
+          your pipes, valves, and hot water systems.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">Why is Algarve water so high in limescale?</h2>
+        <p>
+          Much of the Algarve’s geology—especially the Barrocal and coastal belt—is made of porous limestone. As
+          rainwater filters through underground aquifers, it dissolves <strong>calcium and magnesium</strong> salts.
+          While safe to drink, this high mineral content makes the water hard.
+        </p>
+        <p>
+          The main trigger for scale build-up is <strong>heat</strong>: the hotter the water gets, the faster dissolved
+          minerals precipitate and bond to metal and ceramic surfaces.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">5 signs limescale is already damaging your plumbing</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>
+            <strong>Water heater taking longer or popping loudly:</strong> a crust of scale around the heating element
+            acts as insulation, raising electricity bills and causing kettling noises as water heats up.
+          </li>
+          <li>
+            <strong>Weak flow from taps and showers:</strong> tap aerators and shower nozzles gradually choke with
+            white grit.
+          </li>
+          <li>
+            <strong>Running or slow-filling toilet cisterns:</strong> scale builds up on the float valve and flush
+            seal, preventing a watertight shut-off.
+          </li>
+          <li>
+            <strong>Stiff or dripping mixer taps:</strong> tiny mineral particles score ceramic cartridges inside
+            single-lever mixers, causing persistent drips.
+          </li>
+          <li>
+            <strong>Seized isolation and pressure-reducing valves:</strong> when you need to shut off the water in an
+            emergency, the stopcock will not turn or the handle snaps.
+          </li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">The hidden toll on water heaters and solar thermal systems</h2>
+        <p>
+          In the Algarve, electric water heaters (<em>termoacumuladores</em>) and roof-mounted thermosiphon solar
+          systems take the heaviest hit. Just <strong>3 mm of limescale</strong> on a heating element significantly
+          increases power consumption and speeds up tank corrosion.
+        </p>
+        <p>
+          Safety relief valves also frequently start dripping non-stop because scale prevents the internal spring from
+          seating properly. If your water heater has not been serviced in over two years, it may be overdue for a
+          clean—check our{' '}
+          <a href="/en/blog/plumber-prices-tavira/" class="text-blue-600 hover:underline font-medium">
+            2026 Tavira plumbing price guide
+          </a>{' '}
+          for typical service and replacement costs.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">How to protect your plumbing: comparing options</h2>
+        <p>
+          The right solution depends on whether you live in an apartment or a detached villa, your budget, and whether
+          you want to protect a single appliance or the entire plumbing network.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-4 py-3 font-bold">Solution</th>
+                <th class="px-4 py-3 font-bold">What it protects</th>
+                <th class="px-4 py-3 font-bold whitespace-nowrap">Cost level</th>
+                <th class="px-4 py-3 font-bold">Maintenance</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {solutions.map(([sol, scope, cost, maint]) => (
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-slate-900">{sol}</td>
+                  <td class="px-4 py-3">{scope}</td>
+                  <td class="px-4 py-3 whitespace-nowrap font-bold text-blue-700">{cost}</td>
+                  <td class="px-4 py-3">{maint}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">4 practical habits to cut limescale damage today</h2>
+        <ol class="list-decimal pl-6 space-y-2">
+          <li>
+            <strong>Set your water heater thermostat to 55–60 °C:</strong> reduces rapid scale formation while keeping
+            stored water safe against Legionella.
+          </li>
+          <li>
+            <strong>Descale tap aerators every 3 months:</strong> unscrew the spout tips and soak them in white
+            vinegar for 30 minutes.
+          </li>
+          <li>
+            <strong>Exercise isolation valves twice a year:</strong> gently closing and reopening shut-off valves keeps
+            them from seizing solid.
+          </li>
+          <li>
+            <strong>Choose multilayer pipe (MLCP) during renovations:</strong> unlike old galvanised steel, multilayer
+            pipes have a smooth inner core that resists scale build-up. Planning a bathroom or kitchen refit? Try our{' '}
+            <a href="/en/calculators/renovation-plumbing/" class="text-blue-600 hover:underline font-medium">
+              renovation plumbing cost calculator
+            </a>.
+          </li>
+        </ol>
+      </div>
+
+      <div class="mt-12 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+        <h2 class="text-xl font-bold text-slate-900">Want to protect your water heater or home in Tavira?</h2>
+        <p class="text-slate-600 mt-2">
+          We fit anti-limescale filters, descale water heaters, and replace seized valves or taps across Tavira and the
+          Eastern Algarve. Send a photo on WhatsApp for a quick quote.
+        </p>
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex mt-5 items-center justify-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-sm transition"
+        >
+          Request a quote on WhatsApp
+        </a>
+      </div>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-bold text-slate-900">Frequently asked questions</h2>
+        <div class="mt-5 space-y-3">
+          {faq.map((f) => (
+            <details class="group rounded-xl bg-white border border-slate-200 p-4">
+              <summary class="cursor-pointer font-semibold text-slate-900">{f.q}</summary>
+              <p class="mt-3 text-slate-700 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <p class="mt-10 text-xs text-slate-500">
+        Practical homeowner guide for Tavira and the Algarve. Last updated: November 2026.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

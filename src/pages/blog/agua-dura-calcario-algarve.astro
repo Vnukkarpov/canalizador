@@ -1,0 +1,270 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = 'Água Dura e Calcário no Algarve: Como Proteger a Canalização | Karpov';
+const description =
+  'Porque a água em Tavira e no Algarve tem tanto calcário, os danos que causa em termoacumuladores, torneiras e tubagens, e quanto custa proteger a sua casa.';
+const published = '2026-11-29';
+
+const faq = [
+  {
+    q: 'A água de Tavira e do Algarve é considerada dura?',
+    a: 'Sim. Em grande parte do Algarve, especialmente em zonas abastecidas por aquíferos calcários ou furos artesianos (como Tavira, Cabanas, Santa Luzia, São Brás de Alportel e Olhão), a água é dura a muito dura, o que provoca acumulação rápida de calcário sempre que a água é aquecida ou evapora.',
+  },
+  {
+    q: 'Qual é a diferença entre um filtro anticalcário simples e um descalcificador a sal?',
+    a: 'Um filtro de polifosfatos (ou cartucho anticalcário) protege um aparelho específico, como o termoacumulador ou a máquina de lavar, impedindo o calcário de cristalizar na resistência. Um descalcificador a sal (resinas de troca iónica) trata toda a água que entra na moradia ou apartamento, removendo efetivamente o cálcio e o magnésio.',
+  },
+  {
+    q: 'Os ímanes ou aparelhos magnéticos anticalcário funcionam mesmo?',
+    a: 'Em águas muito duras como as do Algarve, os resultados dos sistemas magnéticos são limitados e inconsistentes, porque não removem os minerais da água. Para proteção real de termoacumuladores e torneiras, recomendamos dosadores de polifosfatos ou descalcificadores a sal.',
+  },
+  {
+    q: 'De quanto em quanto tempo devo limpar o calcário do termoacumulador?',
+    a: 'No Algarve, recomenda-se abrir, limpar o calcário acumulado no fundo da cuba e verificar o ânodo de magnésio a cada 1 a 2 anos. Em casas com água de furo sem tratamento, a verificação deve ser anual.',
+  },
+  {
+    q: 'Quanto custa instalar um filtro anticalcário em Tavira?',
+    a: 'A instalação de um filtro anticalcário antes do termoacumulador ou na entrada geral começa normalmente a partir de 65€ de mão de obra (sem IVA), dependendo do acesso à tubagem e do tipo de filtro escolhido.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Água dura e calcário no Algarve: o perigo para a canalização e eletrodomésticos',
+    description,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: 'pt-PT',
+    author: { '@type': 'Organization', name: 'Karpov' },
+    publisher: { '@type': 'Organization', name: 'Karpov', url: 'https://karpov.pt' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://karpov.pt/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://karpov.pt/blog/' },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Água dura e calcário no Algarve',
+        item: 'https://karpov.pt/blog/agua-dura-calcario-algarve/',
+      },
+    ],
+  },
+];
+
+const solutions = [
+  [
+    'Filtro de polifosfatos',
+    'Proteção pontual (termoacumulador ou máquina de lavar)',
+    'Baixo (instalação simples)',
+    'Troca de carga/cristais a cada 6–12 meses',
+  ],
+  [
+    'Filtro de sedimentos + carvão',
+    'Retém areias, ferrugem e melhora o sabor (não remove dureza)',
+    'Baixo',
+    'Substituição de cartucho a cada 6 meses',
+  ],
+  [
+    'Descalcificador a sal (resinas)',
+    'Proteção total da casa (torneiras, duches, painéis solares e tubagens)',
+    'Médio a alto',
+    'Reposição de sal e revisão anual',
+  ],
+];
+
+const wa =
+  'https://wa.me/351912224291?text=Olá%20Karpov,%20gostaria%20de%20proteger%20a%20minha%20casa%20contra%20o%20calcário%20em%20Tavira';
+---
+
+<Layout title={title} description={description} schema={schema as any}>
+  <Header />
+
+  <main class="flex-grow">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <nav class="text-sm text-slate-500 mb-6">
+        <a href="/" class="hover:text-blue-600">Início</a> /
+        <a href="/blog/" class="hover:text-blue-600">Blog</a>
+      </nav>
+
+      <p class="text-blue-600 font-bold text-xs uppercase tracking-widest">Água, calcário e manutenção</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
+        Água dura e calcário no Algarve: o perigo para a canalização e eletrodomésticos
+      </h1>
+      <p class="text-sm text-slate-500 mt-3">
+        Por Karpov · Publicado em <time datetime={published}>29 de novembro de 2026</time>
+      </p>
+
+      <div class="mt-8 p-5 rounded-2xl bg-blue-50 border border-blue-100 text-slate-800 leading-relaxed">
+        <strong>Resumo rápido:</strong> a água dura em Tavira e no Sotavento Algarvio é rica em cálcio e magnésio.
+        Quando aquece acima dos 55 °C, forma crostas de calcário que reduzem a eficiência do termoacumulador,
+        entopem arejadores e válvulas, e encravam mecanismos de autoclismo. Um <strong>filtro anticalcário</strong>{' '}
+        protege o cilindro (instalação a partir de <strong>65€</strong> de mão de obra), enquanto um{' '}
+        <strong>descalcificador a sal</strong> protege toda a casa.
+      </div>
+
+      <div class="mt-10 space-y-5 text-slate-700 leading-relaxed text-[17px]">
+        <p>
+          Quem vive em Tavira, Cabanas, Santa Luzia ou em moradias com furo artesiano na serra algarvia conhece bem
+          os sinais: manchas brancas nos vidros do duche, chuveiros com jatos tortos e torneiras que perdem caudal em
+          poucos meses. O problema não é apenas estético — por dentro das tubagens e dos equipamentos, o calcário
+          vai reduzindo a vida útil de toda a instalação.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">Porque é que a água no Algarve tem tanto calcário?</h2>
+        <p>
+          O subsolo de grande parte do Algarve (o chamado Barrocal e a faixa costeira) é rico em rocha calcária. A
+          água da chuva e dos aquíferos dissolve sais de <strong>cálcio e magnésio</strong> ao atravessar estas
+          formações. Embora seja segura para consumo, esta elevada mineralização torna a água «dura».
+        </p>
+        <p>
+          O grande gatilho para a formação de incrustações é a <strong>temperatura</strong>: quanto mais quente está a
+          água, mais depressa os minerais precipitam e agarram às superfícies metálicas e cerâmicas.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">5 sinais de que o calcário já está a danificar a sua casa</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>
+            <strong>Termoacumulador a demorar mais ou a fazer ruído:</strong> uma camada de calcário na resistência
+            funciona como isolante térmico, obriga o aparelho a gastar mais eletricidade e pode fazer estalar o metal
+            durante o aquecimento.
+          </li>
+          <li>
+            <strong>Perda de caudal nas torneiras e no chuveiro:</strong> os filtros arejadores e as cabeças de duche
+            ficam obstruídos por grãos brancos.
+          </li>
+          <li>
+            <strong>Autoclismo sempre a correr ou a encher devagar:</strong> o calcário acumula-se na boia de enchimento
+            e no vedante de descarga, impedindo o fecho estanque.
+          </li>
+          <li>
+            <strong>Cartuchos misturadores presos ou a pingar:</strong> as peças cerâmicas das torneiras monocomando
+            riscam-se com partículas de calcário e começam a perder água.
+          </li>
+          <li>
+            <strong>Válvulas de corte e redutoras encravadas:</strong> quando precisa de fechar a água numa emergência,
+            a torneira de passagem já não roda ou parte o manípulo.
+          </li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">O impacto invisível no termoacumulador e nos painéis solares</h2>
+        <p>
+          No Algarve, o termoacumulador elétrico e o painel solar térmico (termossifão) são os equipamentos que mais
+          sofrem. Bastam <strong>3 mm de calcário</strong> agarrados à resistência para aumentar significativamente o
+          consumo elétrico e acelerar a corrosão da cuba.
+        </p>
+        <p>
+          Além disso, a válvula de segurança do termoacumulador começa muitas vezes a pingar em contínuo porque o
+          calcário impede a mola de assentar corretamente. Se o seu equipamento nunca foi aberto há mais de dois anos,
+          pode estar em risco de avaria — veja também os{' '}
+          <a href="/blog/preco-canalizador-tavira/" class="text-blue-600 hover:underline font-medium">
+            preços de referência de substituição e manutenção em Tavira
+          </a>.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">Como proteger a canalização: comparação de soluções</h2>
+        <p>
+          A escolha certa depende de viver num apartamento ou numa moradia, do orçamento disponível e de querer
+          proteger apenas um equipamento ou toda a rede da casa.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-4 py-3 font-bold">Solução</th>
+                <th class="px-4 py-3 font-bold">Onde protege</th>
+                <th class="px-4 py-3 font-bold whitespace-nowrap">Investimento</th>
+                <th class="px-4 py-3 font-bold">Manutenção</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {solutions.map(([sol, scope, cost, maint]) => (
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-slate-900">{sol}</td>
+                  <td class="px-4 py-3">{scope}</td>
+                  <td class="px-4 py-3 whitespace-nowrap font-bold text-blue-700">{cost}</td>
+                  <td class="px-4 py-3">{maint}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">4 hábitos práticos para reduzir os danos hoje mesmo</h2>
+        <ol class="list-decimal pl-6 space-y-2">
+          <li>
+            <strong>Regule o termoacumulador para 55–60 °C:</strong> evita sobreaquecimento excessivo, reduz a
+            formação de calcário e mantém a segurança contra a Legionella.
+          </li>
+          <li>
+            <strong>Limpe os arejadores a cada 3 meses:</strong> desenrosque as pontas das torneiras e deixe-as de
+            molho em vinagre branco durante 30 minutos.
+          </li>
+          <li>
+            <strong>Rode as válvulas de corte duas vezes por ano:</strong> abrir e fechar ligeiramente as torneiras de
+            segurança impede que o mecanismo fique colado pelo calcário.
+          </li>
+          <li>
+            <strong>Em remodelações, use tubagem multicamada:</strong> ao contrário do ferro galvanizado antigo, o tubo
+            multicamada tem parede interior lisa que resiste muito melhor à incrustação. Se está a planear obras,
+            experimente a nossa{' '}
+            <a href="/calculadoras/canalizacao-remodelacao/" class="text-blue-600 hover:underline font-medium">
+              calculadora de canalização para remodelação
+            </a>.
+          </li>
+        </ol>
+      </div>
+
+      <div class="mt-12 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+        <h2 class="text-xl font-bold text-slate-900">Quer proteger o seu termoacumulador ou a sua casa?</h2>
+        <p class="text-slate-600 mt-2">
+          Instalamos filtros anticalcário, fazemos limpeza de cilindros e substituímos torneiras ou válvulas presas em
+          Tavira e arredores. Envie uma foto pelo WhatsApp para orçamento rápido.
+        </p>
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex mt-5 items-center justify-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-sm transition"
+        >
+          Pedir orçamento no WhatsApp
+        </a>
+      </div>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-bold text-slate-900">Perguntas frequentes</h2>
+        <div class="mt-5 space-y-3">
+          {faq.map((f) => (
+            <details class="group rounded-xl bg-white border border-slate-200 p-4">
+              <summary class="cursor-pointer font-semibold text-slate-900">{f.q}</summary>
+              <p class="mt-3 text-slate-700 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <p class="mt-10 text-xs text-slate-500">
+        Guia informativo para proprietários em Tavira e no Algarve. Última atualização: novembro de 2026.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
