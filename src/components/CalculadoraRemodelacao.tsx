@@ -186,7 +186,20 @@ const GROUPS: { id: string; title: Record<Lang, string>; sub: Record<Lang, strin
 // Esgotos (PVC): acréscimo sobre o valor do ponto
 const DRAIN_FACTOR = 0.45;
 
+const FIXTURE_POINT_IDS = ['sanita', 'sanitaEmb', 'lavatorio', 'bide', 'duche', 'banheira', 'lavaloica', 'tanque'] as const;
+
 const EXTRAS = {
+  montagemLoucas: {
+    label: {
+      pt: 'Montagem de louças e torneiras (2.ª fase)',
+      en: 'Fixture & tap installation (2nd fix)',
+    },
+    hint: {
+      pt: 'Apenas mão de obra após acabamentos (sanitas, lavatórios, duches, torneiras)',
+      en: 'Labour only after tiling/finishing (toilets, sinks, showers, taps)',
+    },
+    price: 45, // €/ponto de louça/torneira
+  },
   termoacumulador: {
     label: { pt: 'Termoacumulador / esquentador', en: 'Electric water heater / boiler' },
     hint: { pt: 'Montagem e ligação hidráulica', en: 'Mounting and plumbing connection' },
@@ -206,11 +219,6 @@ const EXTRAS = {
     label: { pt: 'Circuito de recirculação de água quente', en: 'Hot water recirculation loop' },
     hint: { pt: 'Água quente instantânea nas torneiras', en: 'Instant hot water at every tap' },
     price: 260,
-  },
-  colectorExtra: {
-    label: { pt: 'Colector com válvulas por divisão', en: 'Manifold with per-room shut-off valves' },
-    hint: { pt: 'Corte de água independente por zona', en: 'Independent water shut-off per zone' },
-    price: 160,
   },
 } as const;
 type ExtraId = keyof typeof EXTRAS;
@@ -301,10 +309,9 @@ export default function CalculadoraRemodelacao({ lang = 'pt' }: { lang?: Lang })
   const [complexity, setComplexity] = useState<Complexity>('media');
   const [urgency, setUrgency] = useState<Urgency>('normal');
   const [drain, setDrain] = useState(false);
-  const [laborOnly, setLaborOnly] = useState(false);
   const [counts, setCounts] = useState<Record<string, number>>(() => ({ ...DEFAULT_POINTS_BY_TYPOLOGY.T2 }));
   const [extras, setExtras] = useState<Record<ExtraId, boolean>>({
-    termoacumulador: false, filtro: false, redutora: false, recirculacao: false, colectorExtra: false,
+    montagemLoucas: false, termoacumulador: false, filtro: false, redutora: false, recirculacao: false,
   });
 
   const setCount = (id: string, n: number) => setCounts((c) => ({ ...c, [id]: n }));
@@ -329,7 +336,11 @@ export default function CalculadoraRemodelacao({ lang = 'pt' }: { lang?: Lang })
       pointsCount += n;
     }
     const base = BASE_PRICE;
-    const extrasTotal = (Object.keys(EXTRAS) as ExtraId[]).reduce((s, k) => s + (extras[k] ? EXTRAS[k].price : 0), 0);
+    const fixtureCount = FIXTURE_POINT_IDS.reduce((s, id) => s + (counts[id] ?? 0), 0);
+    const extrasTotal = (Object.keys(EXTRAS) as ExtraId[]).reduce((s, k) => {
+      if (!extras[k]) return s;
+      return s + (k === 'montagemLoucas' ? EXTRAS[k].price * fixtureCount : EXTRAS[k].price);
+    }, 0);
 
     const subtotal = base + pointsTotal;
     const factor =
@@ -339,10 +350,7 @@ export default function CalculadoraRemodelacao({ lang = 'pt' }: { lang?: Lang })
       COMPLEXITY[complexity].factor *
       URGENCY[urgency].factor;
 
-    let total = subtotal * factor + extrasTotal;
-    // "Só mão de obra": estimativa sem tubagem/acessórios (~35% do valor dos pontos e base)
-    if (laborOnly) total -= subtotal * factor * 0.35;
-    total = Math.max(total, MIN_PRICE);
+    const total = Math.max(subtotal * factor + extrasTotal, MIN_PRICE);
 
     return {
       pointsCount,
@@ -353,7 +361,7 @@ export default function CalculadoraRemodelacao({ lang = 'pt' }: { lang?: Lang })
       low: round5(total * RANGE_LOW),
       high: round5(total * RANGE_HIGH),
     };
-  }, [property, floors, typology, material, scope, complexity, urgency, drain, laborOnly, counts, extras]);
+  }, [property, floors, typology, material, scope, complexity, urgency, drain, counts, extras]);
 
   const waText = useMemo(() => {
     const pts = POINTS.filter((p) => (counts[p.id] ?? 0) > 0).map((p) => `${p.label[lang]}: ${counts[p.id]}`);
@@ -365,7 +373,7 @@ export default function CalculadoraRemodelacao({ lang = 'pt' }: { lang?: Lang })
             `${PROPERTY[property].label.pt} ${typology}${property === 'moradia' ? ` (${floors} piso${floors > 1 ? 's' : ''})` : ''}`,
             `Material: ${MATERIALS[material].label.pt}`,
             `Trabalho: ${SCOPE[scope].label.pt} · Complexidade: ${COMPLEXITY[complexity].label.pt}`,
-            `Esgotos: ${drain ? 'sim' : 'não'} · ${laborOnly ? 'Só mão de obra' : 'Com tubagem e acessórios'}`,
+            `Esgotos: ${drain ? 'sim' : 'não'}`,
             pts.length ? `Pontos: ${pts.join(', ')}` : '',
             ex.length ? `Extras: ${ex.join(', ')}` : '',
             `Estimativa: ${eur(result.low)} – ${eur(result.high)} (sem IVA)`,
@@ -375,13 +383,13 @@ export default function CalculadoraRemodelacao({ lang = 'pt' }: { lang?: Lang })
             `${PROPERTY[property].label.en} ${typology}${property === 'moradia' ? ` (${floors} floor${floors > 1 ? 's' : ''})` : ''}`,
             `Material: ${MATERIALS[material].label.en}`,
             `Scope: ${SCOPE[scope].label.en} · Complexity: ${COMPLEXITY[complexity].label.en}`,
-            `Drainage: ${drain ? 'yes' : 'no'} · ${laborOnly ? 'Labour only' : 'Including pipes & fittings'}`,
+            `Drainage: ${drain ? 'yes' : 'no'}`,
             pts.length ? `Fixtures: ${pts.join(', ')}` : '',
             ex.length ? `Extras: ${ex.join(', ')}` : '',
             `Estimate: ${eur(result.low)} – ${eur(result.high)} (excl. VAT)`,
           ];
     return encodeURIComponent(lines.filter(Boolean).join('\n'));
-  }, [lang, property, floors, typology, material, scope, complexity, drain, laborOnly, counts, extras, result.low, result.high]);
+  }, [lang, property, floors, typology, material, scope, complexity, drain, counts, extras, result.low, result.high]);
 
   const typ = (['T1', 'T2', 'T3'] as Typology[]).map((t) => ({
     id: t,
@@ -420,10 +428,8 @@ export default function CalculadoraRemodelacao({ lang = 'pt' }: { lang?: Lang })
           urgencyLabel: 'Prazo',
           step4: 'Pontos de água',
           step5: 'Extras e opções',
-          laborOnly: 'Só mão de obra',
-          laborOnlyHint: 'Os materiais (tubagem, acessórios) ficam por sua conta',
           disclaimer:
-            'Louças sanitárias, torneiras, bases de duche, termoacumuladores e outros equipamentos não estão incluídos.',
+            'Louças sanitárias, torneiras, bases de duche, termoacumuladores e outros equipamentos não estão incluídos (apenas o serviço de montagem, se selecionado).',
           estimate: 'Estimativa',
           exclVat: 'sem IVA',
           inclVat: 'Com IVA a 6%:',
@@ -449,10 +455,8 @@ export default function CalculadoraRemodelacao({ lang = 'pt' }: { lang?: Lang })
           urgencyLabel: 'Timeline',
           step4: 'Water points / fixtures',
           step5: 'Extras & options',
-          laborOnly: 'Labour only',
-          laborOnlyHint: 'You supply the pipes and fittings',
           disclaimer:
-            'Sanitary ware, taps, shower trays, water heaters and other fixtures are not included.',
+            'Sanitary ware, taps, shower trays, water heaters and other fixtures are not included (installation labour only, if selected).',
           estimate: 'Estimate',
           exclVat: 'excl. VAT',
           inclVat: 'With 6% VAT:',
@@ -539,7 +543,6 @@ export default function CalculadoraRemodelacao({ lang = 'pt' }: { lang?: Lang })
               <Toggle key={k} label={EXTRAS[k].label[lang]} hint={EXTRAS[k].hint[lang]} checked={extras[k]}
                 onChange={(v) => setExtras((e) => ({ ...e, [k]: v }))} />
             ))}
-            <Toggle label={ui.laborOnly} hint={ui.laborOnlyHint} checked={laborOnly} onChange={setLaborOnly} />
           </div>
           <p className="text-xs text-slate-500 mt-4">
             {ui.disclaimer}
