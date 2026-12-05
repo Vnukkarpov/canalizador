@@ -1,0 +1,280 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+
+const title = 'Toilet Cistern Keeps Running? Quick Diagnosis & How to Fix It | Karpov';
+const description =
+  'Is your toilet cistern constantly running water into the bowl? Learn the 4 most common causes (fill valve, flush seal, limescale or button), how to fix it step by step, and repair costs in Tavira.';
+const published = '2026-12-03';
+
+const faq = [
+  {
+    q: 'How much water does a running toilet waste?',
+    a: 'Even a thin, steady trickle into the bowl can waste between 150 and 400 litres a day—around 4,500 to 12,000 litres per month on your water bill.',
+  },
+  {
+    q: 'How can I tell if the fault is the fill valve or the flush seal?',
+    a: 'Lift the cistern lid and check the water level. If water is spilling down the central overflow tube, the fill (float) valve is not shutting off. If the water level sits below the overflow tube yet water still trickles into the bowl, the rubber seal at the bottom of the flush valve is worn or fouled.',
+  },
+  {
+    q: 'Can I clean a toilet fill valve and seal with white vinegar?',
+    a: 'Yes. In the Algarve, limescale build-up is the number one reason cisterns start running. Removing the float valve head or bottom flush washer and soaking it in white vinegar for 30 to 60 minutes often solves the problem without buying new parts.',
+  },
+  {
+    q: 'Is a concealed wall-hung cistern (like Geberit) harder to fix?',
+    a: 'Yes, because all access is through the flush plate opening in the wall with very little room to see. It is easy to unclip or snap a plastic linkage if forced. If you have a concealed cistern and have not serviced one before, calling a plumber is the safest option.',
+  },
+  {
+    q: 'How much does a toilet cistern repair cost in Tavira?',
+    a: 'Labour to repair or replace a fill valve or flush mechanism in Tavira typically starts from €45 (excluding VAT), plus any replacement parts needed.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Toilet cistern keeps running: quick diagnosis and how to fix it',
+    description,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: 'en',
+    author: { '@type': 'Organization', name: 'Karpov' },
+    publisher: { '@type': 'Organization', name: 'Karpov', url: 'https://karpov.pt' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to diagnose and fix a running toilet cistern',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Shut off the isolation valve',
+        text: 'Turn off the small angle valve next to the toilet (or the main stopcock) before removing any internal parts.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Check the cistern water level',
+        text: 'Remove the lid and see whether water is overflowing down the central tube (fill valve issue) or leaking underneath at a normal level (flush seal issue).',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Clean limescale or replace the seal',
+        text: 'Clear mineral grit from the valve seat and bottom rubber washer; if the washer is blistered or stiff, fit a replacement.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Test for a watertight shut-off',
+        text: 'Turn the water back on, let the tank refill, and confirm there is no trickle running down the back of the pan.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://karpov.pt/en/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://karpov.pt/en/blog/' },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Toilet cistern keeps running',
+        item: 'https://karpov.pt/en/blog/running-toilet-cistern-how-to-fix/',
+      },
+    ],
+  },
+];
+
+const diagnosis = [
+  [
+    'Water spilling into the central overflow tube',
+    'Fill valve (float) fouled with scale, misadjusted or worn diaphragm',
+    'Adjust float height screw, descale valve or replace fill valve',
+  ],
+  [
+    'Normal/low water level, but steady trickle into the bowl',
+    'Flush valve rubber washer perished or coated in limescale',
+    'Clean the seating rim or replace the rubber washer / flush unit',
+  ],
+  [
+    'Water runs after flushing and stops when you wiggle the button',
+    'Sticking flush button or misadjusted push rod',
+    'Remove and clean the button and adjust rod clearance',
+  ],
+  [
+    'Damp floor or drips beneath the cistern tank',
+    'Loose fixing bolts or worn close-coupling doughnut washer',
+    'Fit a new foam doughnut seal and brass/stainless bolt kit',
+  ],
+];
+
+const wa =
+  'https://wa.me/351912224291?text=Hello%20Karpov,%20my%20toilet%20cistern%20keeps%20running%20in%20Tavira';
+---
+
+<Layout title={title} description={description} schema={schema as any}>
+  <Header />
+
+  <main class="flex-grow">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <nav class="text-sm text-slate-500 mb-6">
+        <a href="/en/" class="hover:text-blue-600">Home</a> /
+        <a href="/en/blog/" class="hover:text-blue-600">Blog</a>
+      </nav>
+
+      <p class="text-blue-600 font-bold text-xs uppercase tracking-widest">Repairs & maintenance</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
+        Toilet cistern keeps running: quick diagnosis and how to fix it
+      </h1>
+      <p class="text-sm text-slate-500 mt-3">
+        By Karpov · Published <time datetime={published}>3 December 2026</time>
+      </p>
+
+      <div class="mt-8 p-5 rounded-2xl bg-blue-50 border border-blue-100 text-slate-800 leading-relaxed">
+        <strong>10-second diagnosis:</strong> lift the cistern lid. If the water level is too high and pouring down
+        the central overflow tube, the fault is the <strong>fill (float) valve</strong>. If the water level is normal
+        yet water still trickles into the toilet pan, the culprit is the <strong>bottom flush seal</strong>. In
+        Tavira, most cases are caused by limescale build-up or a perished rubber washer.
+      </div>
+
+      <div class="mt-10 space-y-5 text-slate-700 leading-relaxed text-[17px]">
+        <p>
+          A toilet that keeps refilling or trickling quietly into the pan feels like a minor annoyance, but it adds up
+          fast: a single continuous leak can waste over <strong>5,000 litres of water a month</strong>. In areas with{' '}
+          <a href="/en/blog/hard-water-limescale-algarve/" class="text-blue-600 hover:underline font-medium">
+            hard water and limescale like the Algarve
+          </a>
+          , mineral deposits quickly stiffen rubber seals and jam float mechanisms.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">Quick diagnosis table</h2>
+        <p>Before buying any spare parts, match what you see to the table below:</p>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-4 py-3 font-bold">Symptom</th>
+                <th class="px-4 py-3 font-bold">Likely cause</th>
+                <th class="px-4 py-3 font-bold">Fix</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {diagnosis.map(([sym, cause, fix]) => (
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-slate-900">{sym}</td>
+                  <td class="px-4 py-3">{cause}</td>
+                  <td class="px-4 py-3">{fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">Step-by-step fix (exposed ceramic cistern)</h2>
+        <p>
+          If you have a standard exposed ceramic tank, you can safely run through this 20-minute check yourself:
+        </p>
+
+        <ol class="list-decimal pl-6 space-y-3">
+          <li>
+            <strong>Shut off the toilet isolation valve:</strong> turn the small angle valve on the wall (next to or
+            below the tank) clockwise. If it is seized with limescale, do not force it—shut off your home’s main
+            stopcock instead.
+          </li>
+          <li>
+            <strong>Remove the lid carefully:</strong> on dual-flush push-button lids, you may need to unscrew the
+            outer chrome bezel or pop out one of the buttons to release the lid.
+          </li>
+          <li>
+            <strong>Check the fill valve (if water is overflowing):</strong> turn the adjustment screw on the float arm
+            so the water stops 1–2 cm below the top of the overflow tube. If water keeps entering even when you lift
+            the float by hand, the internal diaphragm is worn or fouled with scale.
+          </li>
+          <li>
+            <strong>Check the flush washer (if the level is normal):</strong> twist the central flush column a quarter
+            turn (bayonet lock) to lift it out. Inspect the flat rubber washer underneath and the plastic seating ring
+            at the bottom of the tank. If the rubber is blistered, cracked or stiff, take it to a local plumbing
+            merchant for an exact match (usually €2–€5).
+          </li>
+          <li>
+            <strong>Descale before reassembling:</strong> soak disassembled valve parts in white vinegar for 30
+            minutes, rinse, and clip everything back in place.
+          </li>
+        </ol>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">A word of caution on concealed in-wall cisterns</h2>
+        <p>
+          Many modern or renovated properties in Tavira, Cabanas, and Santa Luzia use concealed frames (such as
+          Geberit, Grohe, or Sanindusa). On these systems:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>There is no top lid—all work happens through the flush-plate opening in the wall.</li>
+          <li>The shut-off valve is tucked inside the access box itself.</li>
+          <li>
+            Internal clips are rigid plastic and tight-fitting; forcing a part without knowing the exact release
+            method can snap the cradle and turn a quick fix into a bigger job.
+          </li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">When to call a plumber</h2>
+        <p>
+          If descaling does not stop the trickle, the wall isolation valve is seized or dripping, or you have a
+          concealed in-wall cistern, replacing the full internal mechanism with a reliable brand (such as Geberit or
+          Siamp) is the most cost-effective long-term fix.
+        </p>
+        <p>
+          You can check typical local rates in our{' '}
+          <a href="/en/blog/plumber-prices-tavira/" class="text-blue-600 hover:underline font-medium">
+            2026 Tavira plumber price guide
+          </a>{' '}
+          (standard cistern repairs start from €45 for labour).
+        </p>
+      </div>
+
+      <div class="mt-12 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+        <h2 class="text-xl font-bold text-slate-900">Cistern still running in Tavira?</h2>
+        <p class="text-slate-600 mt-2">
+          Send a photo of the inside of the tank (or the flush plate if it is concealed) on WhatsApp. We give you a
+          clear quote before visiting your home in Tavira and surrounding areas.
+        </p>
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex mt-5 items-center justify-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-sm transition"
+        >
+          Request a quote on WhatsApp
+        </a>
+      </div>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-bold text-slate-900">Frequently asked questions</h2>
+        <div class="mt-5 space-y-3">
+          {faq.map((f) => (
+            <details class="group rounded-xl bg-white border border-slate-200 p-4">
+              <summary class="cursor-pointer font-semibold text-slate-900">{f.q}</summary>
+              <p class="mt-3 text-slate-700 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <p class="mt-10 text-xs text-slate-500">
+        Practical home maintenance guide for Tavira and the Algarve. Last updated: December 2026.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

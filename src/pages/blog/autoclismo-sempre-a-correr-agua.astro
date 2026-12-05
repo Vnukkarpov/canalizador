@@ -1,0 +1,283 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = 'Autoclismo Sempre a Correr Água: Diagnóstico e Como Arranjar | Karpov';
+const description =
+  'Autoclismo a deitar água para a sanita sem parar? Descubra as 4 causas mais comuns (boia, vedante, calcário ou botão), como reparar passo a passo e quanto custa.';
+const published = '2026-12-03';
+
+const faq = [
+  {
+    q: 'Quanta água desperdiça um autoclismo sempre a correr?',
+    a: 'Uma fuga pequena mas contínua (um fio de água visível na sanita) pode desperdiçar entre 150 e 400 litros por dia — ou seja, 4.500 a 12.000 litros por mês na fatura da água.',
+  },
+  {
+    q: 'Como saber se o problema está na boia ou no mecanismo de descarga?',
+    a: 'Abra a tampa do autoclismo e observe o nível da água. Se a água estiver a transbordar pelo tubo ladrão (tubo central de segurança), o problema é a torneira de boia que não fecha. Se o nível estiver abaixo do tubo ladrão e mesmo assim correr água para a sanita, a falha está na borracha/vedante do mecanismo de descarga.',
+  },
+  {
+    q: 'Posso limpar a boia e o vedante do autoclismo com vinagre?',
+    a: 'Sim. No Algarve, a acumulação de calcário é a causa mais frequente de fugas no autoclismo. Desmontar a boia ou a borracha de descarga e deixá-las de molho em vinagre branco durante 30 a 60 minutos resolve muitos casos sem precisar de peças novas.',
+  },
+  {
+    q: 'É mais difícil reparar um autoclismo embutido na parede (tipo Geberit)?',
+    a: 'Sim, porque todo o acesso é feito pela janela do botão de descarga, sem espaço visual direto. É fácil soltar ou partir uma peça plástica se forçar. Se o seu autoclismo é embutido e nunca abriu um, o mais seguro é chamar um canalizador.',
+  },
+  {
+    q: 'Quanto custa reparar um autoclismo em Tavira?',
+    a: 'A mão de obra para reparar ou substituir a boia ou o mecanismo de descarga começa normalmente a partir de 45€ (sem IVA), excluindo eventuais peças de substituição.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Autoclismo sempre a correr água: diagnóstico rápido e como arranjar',
+    description,
+    datePublished: published,
+    dateModified: published,
+    inLanguage: 'pt-PT',
+    author: { '@type': 'Organization', name: 'Karpov' },
+    publisher: { '@type': 'Organization', name: 'Karpov', url: 'https://karpov.pt' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'Como diagnosticar e arranjar um autoclismo a perder água',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Fechar a torneira de segurança',
+        text: 'Feche a pequena torneira de corte junto à sanita (ou a válvula geral) antes de desmontar qualquer peça.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Verificar o nível da água no depósito',
+        text: 'Retire a tampa e veja se a água entra pelo tubo ladrão (problema na boia) ou se escapa por baixo com nível normal (problema no vedante de descarga).',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Limpar o calcário ou substituir o vedante',
+        text: 'Limpe os grãos de calcário na sede da boia e na borracha de fundo; se a borracha estiver ressequida ou deformada, substitua-a.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Testar o fecho estanque',
+        text: 'Volte a abrir a água, deixe encher o depósito e confirme que não há qualquer fio de água na porcelana da sanita.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://karpov.pt/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://karpov.pt/blog/' },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Autoclismo sempre a correr água',
+        item: 'https://karpov.pt/blog/autoclismo-sempre-a-correr-agua/',
+      },
+    ],
+  },
+];
+
+const diagnosis = [
+  [
+    'Água a transbordar pelo tubo central (ladrão)',
+    'Torneira de boia suja, desregulada ou com membrana gasta',
+    'Regular o parafuso da boia, limpar calcário ou trocar a torneira de boia',
+  ],
+  [
+    'Nível normal ou baixo, mas fio de água contínuo na sanita',
+    'Borracha do mecanismo de descarga gasta ou com calcário na base',
+    'Limpar a sede de vedação ou substituir a borracha / mecanismo',
+  ],
+  [
+    'Água só corre depois de carregar e para ao mexer no botão',
+    'Botão de descarga preso ou tirante desajustado',
+    'Soltar, limpar o botão e ajustar a folga da haste',
+  ],
+  [
+    'Húmidade no chão ou gotas por baixo do depósito',
+    'Parafusos de fixação frouxos ou junta entre depósito e sanita gasta',
+    'Substituir o kit de junta esponjosa e parafusos de latão/inox',
+  ],
+];
+
+const wa =
+  'https://wa.me/351912224291?text=Olá%20Karpov,%20tenho%20um%20autoclismo%20a%20perder%20água%20em%20Tavira';
+---
+
+<Layout title={title} description={description} schema={schema as any}>
+  <Header />
+
+  <main class="flex-grow">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <nav class="text-sm text-slate-500 mb-6">
+        <a href="/" class="hover:text-blue-600">Início</a> /
+        <a href="/blog/" class="hover:text-blue-600">Blog</a>
+      </nav>
+
+      <p class="text-blue-600 font-bold text-xs uppercase tracking-widest">Avarias e manutenção</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
+        Autoclismo sempre a correr água: diagnóstico rápido e como arranjar
+      </h1>
+      <p class="text-sm text-slate-500 mt-3">
+        Por Karpov · Publicado em <time datetime={published}>3 de dezembro de 2026</time>
+      </p>
+
+      <div class="mt-8 p-5 rounded-2xl bg-blue-50 border border-blue-100 text-slate-800 leading-relaxed">
+        <strong>Diagnóstico em 10 segundos:</strong> retire a tampa do autoclismo. Se a água estiver alta e a cair
+        para dentro do tubo central (ladrão), a falha está na <strong>boia de enchimento</strong>. Se o nível estiver
+        normal mas continuar a escorrer água para a sanita, o problema é a <strong>borracha do mecanismo de
+        descarga</strong>. Na maior parte dos casos em Tavira, a causa é simples acumulação de calcário ou um vedante
+        ressequido.
+      </div>
+
+      <div class="mt-10 space-y-5 text-slate-700 leading-relaxed text-[17px]">
+        <p>
+          O som constante de água a encher no autoclismo ou um fio de água a deslizar pela sanita parece um problema
+          pequeno, mas pesa rapidamente na fatura: uma única fuga contínua pode desperdiçar mais de{' '}
+          <strong>5.000 litros de água por mês</strong>. Além disso, em zonas com{' '}
+          <a href="/blog/agua-dura-calcario-algarve/" class="text-blue-600 hover:underline font-medium">
+            água dura e calcária como o Algarve
+          </a>
+          , os depósitos minerais aceleram o desgaste das borrachas e encravam as boias.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">Tabela de diagnóstico rápido</h2>
+        <p>Antes de comprar peças, identifique o sintoma exato no seu autoclismo:</p>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-4 py-3 font-bold">Sintoma observado</th>
+                <th class="px-4 py-3 font-bold">Causa provável</th>
+                <th class="px-4 py-3 font-bold">Solução</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {diagnosis.map(([sym, cause, fix]) => (
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-slate-900">{sym}</td>
+                  <td class="px-4 py-3">{cause}</td>
+                  <td class="px-4 py-3">{fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">Como arranjar passo a passo (autoclismo exterior)</h2>
+        <p>
+          Se o seu autoclismo é de cerâmica visível (exterior), pode fazer esta verificação básica em segurança em
+          cerca de 20 minutos:
+        </p>
+
+        <ol class="list-decimal pl-6 space-y-3">
+          <li>
+            <strong>Feche a torneira de corte da sanita:</strong> rode a pequena torneira na parede (por baixo ou ao
+            lado do autoclismo) no sentido dos ponteiros do relógio. Se estiver presa pelo calcário, não force — feche
+            a água geral da casa.
+          </li>
+          <li>
+            <strong>Retire a tampa com cuidado:</strong> nos modelos com botão duplo de encaixe, pode ser necessário
+            desenroscar a moldura do botão ou pressionar um dos lados para o retirar antes de levantar a tampa.
+          </li>
+          <li>
+            <strong>Verifique a boia (se o nível estiver demasiado alto):</strong> rode o parafuso de afinação da boia
+            para baixar o nível da água (deve parar 1 a 2 cm abaixo do topo do tubo ladrão). Se continuar a passar
+            água mesmo com a boia levantada à mão, a membrana interna está gasta ou cheia de calcário.
+          </li>
+          <li>
+            <strong>Verifique o vedante de descarga (se o nível estiver normal):</strong> rode o corpo central do
+            mecanismo cerca de um quarto de volta (sistema baioneta) para o soltar. Passe a mão ou um pano na borracha
+            circular do fundo e na base onde assenta. Se a borracha tiver bolhas, fissuras ou estiver rija, leve-a a
+            uma loja de canalização para comprar uma igual (custa normalmente 2€ a 5€).
+          </li>
+          <li>
+            <strong>Limpe o calcário antes de montar:</strong> mergulhe as peças desmontadas em vinagre branco durante
+            30 minutos e volte a encaixar tudo.
+          </li>
+        </ol>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">Atenção aos autoclismos embutidos na parede</h2>
+        <p>
+          Em casas mais recentes ou remodeladas em Tavira, Cabanas e Santa Luzia, é muito comum encontrar autoclismos
+          embutidos (como Geberit, Grohe ou Sanindusa). Nestes sistemas:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Não há tampa superior — todo o acesso é feito retirando a placa dos botões na parede.</li>
+          <li>A torneira de corte está escondida dentro da própria caixa de acesso.</li>
+          <li>
+            As peças funcionam por encaixe preciso e plástico rígido; forçar sem conhecer o modelo pode partir o
+            suporte interno e exigir intervenção mais cara.
+          </li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-slate-900 pt-4">Quando vale a pena chamar um canalizador</h2>
+        <p>
+          Se já limpou o calcário e o autoclismo continua a correr água, se a torneira de segurança da parede está
+          colada ou a pingar, ou se se trata de um autoclismo embutido, o mais económico é substituir o mecanismo
+          completo por um novo de boa qualidade (como Geberit ou Siamp).
+        </p>
+        <p>
+          Pode consultar os valores médios no nosso guia de{' '}
+          <a href="/blog/preco-canalizador-tavira/" class="text-blue-600 hover:underline font-medium">
+            preços de canalizador em Tavira
+          </a>{' '}
+          (a reparação simples de autoclismo começa a partir de 45€ de mão de obra).
+        </p>
+      </div>
+
+      <div class="mt-12 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+        <h2 class="text-xl font-bold text-slate-900">O autoclismo continua a perder água?</h2>
+        <p class="text-slate-600 mt-2">
+          Envie uma fotografia do interior do depósito (ou da placa do botão, se for embutido) pelo WhatsApp.
+          Indicamos o orçamento antes de ir a sua casa em Tavira e arredores.
+        </p>
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex mt-5 items-center justify-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-sm transition"
+        >
+          Pedir orçamento no WhatsApp
+        </a>
+      </div>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-bold text-slate-900">Perguntas frequentes</h2>
+        <div class="mt-5 space-y-3">
+          {faq.map((f) => (
+            <details class="group rounded-xl bg-white border border-slate-200 p-4">
+              <summary class="cursor-pointer font-semibold text-slate-900">{f.q}</summary>
+              <p class="mt-3 text-slate-700 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <p class="mt-10 text-xs text-slate-500">
+        Guia prático de manutenção doméstica para Tavira e o Algarve. Última atualização: dezembro de 2026.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

@@ -26,6 +26,10 @@ export const ROUTE_PAIRS: RoutePair[] = [
     pt: '/blog/agua-dura-calcario-algarve/',
     en: '/en/blog/hard-water-limescale-algarve/',
   },
+  {
+    pt: '/blog/autoclismo-sempre-a-correr-agua/',
+    en: '/en/blog/running-toilet-cistern-how-to-fix/',
+  },
 ];
 
 /**
